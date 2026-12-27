@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>شانتي ديزاد | Chantier DZ</title>
+    <style>
+        :root { --primary: #0f172a; --accent: #f59e0b; --green: #10b981; --bg: #f1f5f9; --card: #ffffff; }
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+        body { margin: 0; background: var(--bg); color: #1e293b; padding-bottom: 80px; }
+        
+        /* Header */
+        header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; padding: 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.3rem; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+        .lang-btns button { background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; cursor: pointer; }
+        .lang-btns button.active { background: var(--accent); color: #000; border-color: var(--accent); }
+        .sub-title { font-size: 0.8rem; color: #cbd5e1; margin-top: 4px; }
+
+        /* AdMob Banner Placeholder */
+        .ad-banner { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 10px; font-size: 0.75rem; margin: 10px 15px; border-radius: 8px; }
+
+        /* Pages & Cards */
+        .page { display: none; padding: 12px 15px; max-width: 650px; margin: auto; }
+        .page.active { display: block; animation: fadeIn 0.25s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .card h3 { margin: 0 0 12px; color: var(--primary); font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+        
+        label { display: block; font-size: 0.85rem; font-weight: 700; margin: 10px 0 5px; color: #334155; }
+        input, select, textarea { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: #f8fafc; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #1e3a8a; background: #fff; }
+        
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 12px; transition: 0.2s; }
+        .btn-primary { background: var(--accent); color: #0f172a; }
+        .btn-dark { background: var(--primary); color: white; }
+        .btn-green { background: var(--green); color: white; }
+        .btn-lock { background: #334155; color: #fbbf24; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+        /* Devis Result */
+        .devis-box { background: #ecfdf5; border: 1px solid #10b981; border-radius: 10px; padding: 14px; margin-top: 14px; display: none; }
+        .price-tag { font-size: 1.5rem; font-weight: 900; color: #047857; margin: 6px 0; }
+        .materials-list { font-size: 0.85rem; color: #065f46; background: #d1fae5; padding: 8px; border-radius: 6px; margin-top: 8px; }
+
+        /* Project Item */
+        .proj-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .badge { background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; }
+        .badge-wilaya { background: #fef3c7; color: #92400e; }
+        .proj-desc { font-size: 0.9rem; color: #475569; line-height: 1.5; margin: 8px 0; }
+        .phone-revealed { background: #dcfce7; color: #166534; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center; margin-top: 10px; border: 1px solid #86efac; }
+
+        /* Payment Box */
+        .pay-info { background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; border-radius: 8px; margin: 10px 0; font-family: monospace; font-size: 0.95rem; }
+        .copy-btn { background: #e2e8f0; border: none; padding: 4px 10px; border-radius: 5px; font-size: 0.8rem; cursor: pointer; font-weight: bold; margin-top: 5px; }
+
+        /* Bottom Navigation */
+        nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; display: flex; justify-content: space-around; border-top: 1px solid #cbd5e1; padding: 8px 0; z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+        nav button { background: none; border: none; display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; color: #64748b; font-weight: 700; cursor: pointer; gap: 3px; }
+        nav button.active { color: #1e3a8a; }
+        nav button span.icon { font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="top-bar">
+        <div class="logo">🏗️ <span id="t-title">شانتي ديزاد</span></div>
+        <div class="lang-btns">
+            <button onclick="setLang('ar')" id="l-ar" class="active">عربي</button>
+            <button onclick="setLang('fr')" id="l-fr">FR</button>
+            <button onclick="setLang('en')" id="l-en">EN</button>
+        </div>
+    </div>
+    <div class="sub-title" id="t-sub">منصة البناء، الري، الفلاحة، الصيانة وكراء العتاد في الجزائر</div>
+</header>
+
+<div class="ad-banner" id="ad-slot">📢 مساحة إعلانية (Google AdMob) - أرباح التصفح المجاني</div>
+
+<!-- 1. صفحة حاسبة التقدير المالي -->
+<div id="page-calc" class="page active">
+    <div class="card">
+        <h3>🧮 <span id="t-calc-h">حاسبة التقدير المالي الذكية (Devis)</span></h3>
+        <label id="t-cat-l">التخصص ونوع الأشغال:</label>
+        <select id="calc-service" onchange="updateUnitLabel()">
+            <option value="build">أشغال البناء والترميم (بالمتر المربع m²)</option>
+            <option value="well">حفر بئر ارتوازي / فلاحي (بالمتر الطولي m)</option>
+            <option value="irrig">تهيئة شبكة سقي بالتقطير (بالهكتار Hectare)</option>
+            <option value="maint">ترصيص وكهرباء وصيانة (بالنقطة / الغرفة)</option>
+            <option value="engin">كراء عتاد وآليات حفر - تراكس/بوكلان (باليوم)</option>
+        </select>
+
+        <label id="t-qty-l">أدخل الكمية / المساحة (مثال: 100):</label>
+        <input type="number" id="calc-qty" placeholder="100">
+
+        <label id="t-mat-l">نوعية الخدمة:</label>
+        <select id="calc-tier">
+            <option value="1">يد عاملة / عتاد فقط (بدون مواد)</option>
+            <option value="1.6">شامل المواد والتركيب (Clé en main)</option>
+        </select>
+
+        <button class="btn btn-primary" onclick="runDevis()" id="t-calc-btn">احسب التقدير المالي مجاناً</button>
+
+        <div class="devis-box" id="devis-result">
+            <div style="font-size:0.85rem; font-weight:bold;" id="t-est-lbl">التكلفة التقديرية الأولية:</div>
+            <div class="price-tag" id="devis-total">0 دج</div>
+            <div class="materials-list" id="devis-details"></div>
+            <button class="btn btn-lock" onclick="openPaidDevis()">🔒 <span id="t-pdf-btn">تحميل كشف كمي مفصل PDF (500 دج)</span></button>
+        </div>
+    </div>
+</div>
+
+<!-- 2. صفحة المشاريع والطلبات -->
+<div id="page-projects" class="page">
+    <div class="card">
+        <h3>➕ <span id="t-post-h">انشر مشروعك أو عطباً مجاناً (للزبائن)</span></h3>
+        <label id="t-w-l">الولاية (58 ولاية):</label>
+        <select id="proj-wilaya">
+            <option value="07 - بسكرة">07 - بسكرة</option>
+            <option value="16 - الجزائر">16 - الجزائر</option>
+            <option value="31 - وهران">31 - وهران</option>
+            <option value="19 - سطيف">19 - سطيف</option>
+            <option value="05 - باتنة">05 - باتنة</option>
+            <option value="39 - الوادي">39 - الوادي</option>
+            <option value="30 - ورقلة">30 - ورقلة</option>
+            <option value="17 - الجلفة">17 - الجلفة</option>
+            <option value="25 - قسنطينة">25 - قسنطينة</option>
+            <option value="09 - البليدة">09 - البليدة</option>
+            <option value="ولايات أخرى">باقي الولايات (58 ولاية)</option>
+        </select>
+
+        <label id="t-sp-l">التخصص المطلوب:</label>
+        <select id="proj-cat">
+            <option value="بناء وأشغال عمومية">بناء وأشغال عمومية</option>
+            <option value="ري وحفر آبار">ري وحفر آبار</option>
+            <option value="فلاحة واستصلاح">فلاحة واستصلاح</option>
+            <option value="كراء عتاد وآليات">كراء عتاد وآليات</option>
+            <option value="ترصيص وكهرباء وصيانة">ترصيص وكهرباء وصيانة</option>
+        </select>
+
+        <label id="t-desc-l">تفاصيل المشروع أو العطب:</label>
+        <textarea id="proj-desc" rows="2" placeholder="اكتب تفاصيل العمل المطلوب والمساحة..."></textarea>
+
+        <label id="t-ph-l">رقم هاتفك (يظهر للمقاولين المشتركين فقط):</label>
+        <input type="tel" id="proj-phone" placeholder="06XXXXXXXX">
+
+        <button class="btn btn-green" onclick="addProject()" id="t-post-btn">نشر الطلب مجاناً الآن</button>
+    </div>
+
+    <h3 style="margin:15px 5px 10px; font-size:1rem;">📋 <span id="t-list-h">أحدث المشاريع المنشورة:</span></h3>
+    <div id="projects-feed"></div>
+</div>
+
+<!-- 3. صفحة الاشتراك VIP والدفع -->
+<div id="page-vip" class="page">
+    <div class="card">
+        <h3>👑 <span id="t-vip-h">اشتراك المقاولين والحرفيين (VIP)</span></h3>
+        <p style="font-size:0.9rem; color:#475569;" id="t-vip-desc">افتح أرقام هواتف جميع الزبائن وتواصل معهم مباشرة بدون وسطاء أو عمولات.</p>
+        
+        <div style="background:#fef3c7; padding:12px; border-radius:8px; text-align:center; border:1px solid #f59e0b;">
+            <div style="font-size:0.85rem; color:#92400e;">سعر الاشتراك الشهري:</div>
+            <div style="font-size:1.6rem; font-weight:900; color:#b45309;">5000 دج / شهر</div>
